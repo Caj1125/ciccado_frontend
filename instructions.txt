@@ -1,0 +1,377 @@
+Bug Tracking System – Frontend Implementation Instructions
+
+Objective
+Implement a React frontend that connects to the Node.js backend and provides a user interface for authentication, bug management, project management, and password change.
+
+--------------------------------------------------
+
+1. Project Setup
+
+The frontend project has already been initialized using a modern React tool such as Vite.
+
+Install the required dependencies:
+
+- react-router-dom for routing
+- axios for API communication
+
+The application should communicate with the backend server running on the API base URL.
+
+--------------------------------------------------
+
+2. Folder Structure
+
+Use the following simple folder structure inside the src directory.
+
+src/
+
+api/
+    api.js
+
+components/
+    Navbar.jsx
+    Sidebar.jsx
+    BugCard.jsx
+    BugTable.jsx
+    ProtectedRoute.jsx
+
+pages/
+    Login.jsx
+    Register.jsx
+    Dashboard.jsx
+    Bugs.jsx
+    BugDetails.jsx
+    CreateBug.jsx
+    Projects.jsx
+    ChangePassword.jsx
+
+context/
+    AuthContext.jsx
+
+styles/
+    global.css
+
+App.jsx
+main.jsx
+
+--------------------------------------------------
+
+3. Responsibilities of Each Folder
+
+api
+Contains functions responsible for communicating with the backend API.
+
+Examples:
+login request
+register request
+fetch bugs
+create bug
+update bug
+change password
+
+components
+Contains reusable UI components used across multiple pages.
+
+Examples:
+navigation bar
+sidebar
+bug display components
+table views
+route protection component
+
+pages
+Contains full pages that correspond to application routes.
+
+Each page represents a screen of the application.
+
+context
+Contains global application state such as authentication information.
+
+styles
+Contains global CSS styling.
+
+--------------------------------------------------
+
+4. Routing
+
+Use react-router-dom to define application routes.
+
+Routes should include the following:
+
+/login
+/register
+/dashboard
+/bugs
+/bugs/:id
+/create-bug
+/projects
+/change-password
+
+Public routes
+login
+register
+
+Protected routes
+dashboard
+bugs
+bug details
+create bug
+projects
+change password
+
+Protected routes should only be accessible if the user is authenticated.
+
+--------------------------------------------------
+
+5. Authentication System
+
+Authentication should work as follows.
+
+User submits login form
+Backend verifies credentials
+Backend returns a JWT token
+Frontend stores the token in localStorage
+Axios attaches the token to future requests
+
+AuthContext should manage:
+current user
+login function
+logout function
+token persistence
+
+--------------------------------------------------
+
+6. Axios API Configuration
+
+Create a centralized API configuration.
+
+Responsibilities:
+
+define backend base URL
+automatically attach JWT token to requests
+handle request configuration
+
+All API requests should go through this module.
+
+--------------------------------------------------
+
+7. Login Page
+
+The login page allows existing users to access the system.
+
+Fields required:
+email
+password
+
+When the form is submitted:
+
+send login request to backend
+receive user data and token
+store token in localStorage
+update authentication context
+redirect user to dashboard
+
+--------------------------------------------------
+
+8. Register Page
+
+Allows new users to create an account.
+
+Fields required:
+name
+email
+password
+role (optional depending on backend)
+
+After successful registration:
+
+store token
+redirect user to dashboard
+
+--------------------------------------------------
+
+9. Dashboard Page
+
+The dashboard provides a quick overview of the system.
+
+Display statistics such as:
+
+total bugs
+open bugs
+critical bugs
+
+These values can be calculated from the bug list retrieved from the backend.
+
+--------------------------------------------------
+
+10. Bugs Page
+
+Displays a list of all bugs in the system.
+
+Use a table layout.
+
+Each bug should show:
+
+title
+severity
+status
+assigned developer
+project
+
+Clicking a bug should navigate to the bug details page.
+
+--------------------------------------------------
+
+11. Bug Details Page
+
+Displays detailed information about a specific bug.
+
+Information shown:
+
+title
+description
+severity
+priority
+status
+assigned developer
+project
+
+Users may update bug status depending on system rules.
+
+--------------------------------------------------
+
+12. Create Bug Page
+
+Allows users to report a new bug.
+
+Form fields should include:
+
+title
+description
+severity
+priority
+project
+
+When the form is submitted:
+
+send request to backend endpoint for creating a bug
+after success redirect to bugs list
+
+--------------------------------------------------
+
+13. Projects Page
+
+Displays a list of projects available in the system.
+
+Each project may show:
+
+project name
+description
+number of bugs
+
+Future improvements may include project creation and editing.
+
+--------------------------------------------------
+
+14. Change Password Page
+
+Allows authenticated users to update their password.
+
+Fields required:
+
+current password
+new password
+confirm password
+
+When submitted:
+
+send request to backend change password endpoint
+include JWT token in Authorization header
+
+If successful show confirmation message.
+
+--------------------------------------------------
+
+15. Navigation Components
+
+Navbar
+
+The navbar should include:
+
+application name
+logout button
+
+Sidebar
+
+The sidebar should include links to:
+
+dashboard
+bugs
+create bug
+projects
+change password
+
+--------------------------------------------------
+
+16. Protected Routes
+
+Create a protected route component.
+
+Responsibilities:
+
+check if user token exists
+allow access to protected pages
+redirect to login page if user is not authenticated
+
+--------------------------------------------------
+
+17. Application Layout
+
+Protected pages should use a common layout.
+
+The layout should include:
+
+navbar
+sidebar
+main content area
+
+Pages should render inside the layout component.
+
+--------------------------------------------------
+
+18. Error Handling
+
+All API requests should handle:
+
+loading state
+success state
+error state
+
+Display user-friendly messages when requests fail.
+
+--------------------------------------------------
+
+19. Application Flow
+
+User opens application
+User logs in
+User lands on dashboard
+User views list of bugs
+User can create a new bug
+User can view bug details
+User can manage projects
+User can change password
+User can logout
+
+--------------------------------------------------
+
+20. Optional Improvements
+
+For a more advanced project the following features may be added.
+
+bug filtering and search
+bug severity color indicators
+dashboard charts
+notifications
+role-based UI
+pagination
+dark mode
