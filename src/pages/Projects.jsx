@@ -1,11 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { getBugsRequest, getProjectsRequest } from "../api/api";
+import { useAuth } from "../context/AuthContext";
 
 function Projects() {
+  const { user } = useAuth();
   const [projects, setProjects] = useState([]);
   const [bugs, setBugs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [showForm, setShowForm] = useState(false);
+  const [newProject, setNewProject] = useState({
+    name: "",
+    description: ""
+  });
 
   useEffect(() => {
     const load = async () => {
@@ -39,10 +46,19 @@ function Projects() {
 
   return (
     <section>
-      <div className="page-header">
+      <div className="page-header" style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
         <h1>Projects</h1>
-      </div>
 
+        {(user?.role === "manager" || user?.role === "admin") && (
+          <button
+          className="btn btn-primary"
+          onClick={() => setShowForm(true)}
+        >
+          Create Project
+        </button>
+        )}
+
+      </div>
       {loading && <div className="page-feedback">Loading projects...</div>}
       {error && <div className="page-feedback error-text">{error}</div>}
 
@@ -59,6 +75,42 @@ function Projects() {
           ))}
         </div>
       )}
+      {showForm && (
+        <div className="card form-card" style={{marginTop:"20px"}}>
+          <h3>Create Project</h3>
+
+          <input
+            placeholder="Project Name"
+            value={newProject.name}
+            onChange={(e) =>
+              setNewProject({ ...newProject, name: e.target.value })
+            }
+          />
+
+          <textarea
+            placeholder="Description"
+            value={newProject.description}
+            onChange={(e) =>
+              setNewProject({ ...newProject, description: e.target.value })
+            }
+          />
+
+          <div style={{marginTop:"10px"}}>
+            <button className="btn btn-primary">
+              Create
+            </button>
+
+            <button
+              className="btn"
+              style={{marginLeft:"10px"}}
+              onClick={() => setShowForm(false)}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+
     </section>
   );
 }
