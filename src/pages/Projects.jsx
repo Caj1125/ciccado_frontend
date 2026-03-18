@@ -46,18 +46,17 @@ function Projects() {
 
   return (
     <section>
-      <div className="page-header" style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+      <div className="page-header-with-action">
         <h1>Projects</h1>
 
         {(user?.role === "manager" || user?.role === "admin") && (
           <button
-          className="btn btn-primary"
-          onClick={() => setShowForm(true)}
-        >
-          Create Project
-        </button>
+            className="btn btn-primary"
+            onClick={() => setShowForm(true)}
+          >
+            Create Project
+          </button>
         )}
-
       </div>
       {loading && <div className="page-feedback">Loading projects...</div>}
       {error && <div className="page-feedback error-text">{error}</div>}
@@ -76,33 +75,38 @@ function Projects() {
         </div>
       )}
       {showForm && (
-        <div className="card form-card" style={{marginTop:"20px"}}>
+        <div className="card form-card form-modal">
           <h3>Create Project</h3>
 
-          <input
-            placeholder="Project Name"
-            value={newProject.name}
-            onChange={(e) =>
-              setNewProject({ ...newProject, name: e.target.value })
-            }
-          />
+          <div className="form-group">
+            <label>Name</label>
+            <input
+              placeholder="Project Name"
+              value={newProject.name}
+              onChange={(e) =>
+                setNewProject({ ...newProject, name: e.target.value })
+              }
+            />
+          </div>
 
-          <textarea
-            placeholder="Description"
-            value={newProject.description}
-            onChange={(e) =>
-              setNewProject({ ...newProject, description: e.target.value })
-            }
-          />
+          <div className="form-group">
+            <label>Description</label>
+            <textarea
+              placeholder="Description"
+              value={newProject.description}
+              onChange={(e) =>
+                setNewProject({ ...newProject, description: e.target.value })
+              }
+            />
+          </div>
 
-          <div style={{marginTop:"10px"}}>
+          <div className="form-actions">
             <button className="btn btn-primary">
               Create
             </button>
 
             <button
-              className="btn"
-              style={{marginLeft:"10px"}}
+              className="btn btn-outline"
               onClick={() => setShowForm(false)}
             >
               Cancel

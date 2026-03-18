@@ -29,8 +29,8 @@ function Login() {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h1>🐞 Ciccado</h1>
-        <p className="subtitle">Sign in to continue</p>
+        <h1>Ciccado</h1>
+        <p className="subtitle">Log in to your account</p>
         <form onSubmit={onSubmit}>
           <div className="form-group">
             <label>Email</label>

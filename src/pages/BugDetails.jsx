@@ -18,6 +18,11 @@ const STATUS_OPTIONS = [
   "Reopened",
 ];
 
+const toStatusClass = (value) =>
+  String(value || "")
+    .toLowerCase()
+    .replace(/\s+/g, "-");
+
 function BugDetails() {
   const { id } = useParams();
   const { user } = useAuth();
@@ -108,36 +113,51 @@ function BugDetails() {
           <h2>{bug.title}</h2>
           <p className="muted-text">{bug.description}</p>
           <div className="detail-list">
-            <p><strong>Severity:</strong> {bug.severity}</p>
-            <p><strong>Priority:</strong> {bug.priority}</p>
-            <p><strong>Status:</strong> {bug.status}</p>
-            <p><strong>Assigned:</strong> {bug.assignedTo?.name || "Unassigned"}</p>
-            <p><strong>Project:</strong> {bug.project?.name || "-"}</p>
+            <dl>
+              <dt>Severity</dt>
+              <dd>
+                <span className={`badge badge-${bug.severity?.toLowerCase()}`}>
+                  {bug.severity}
+                </span>
+              </dd>
+              <dt>Priority</dt>
+              <dd>{bug.priority}</dd>
+              <dt>Status</dt>
+              <dd>
+                <span className={`badge badge-status-${toStatusClass(bug.status)}`}>
+                  {bug.status}
+                </span>
+              </dd>
+              <dt>Assigned</dt>
+              <dd>{bug.assignedTo?.name || "Unassigned"}</dd>
+              <dt>Project</dt>
+              <dd>{bug.project?.name || "-"}</dd>
+            </dl>
           </div>
         </div>
 
-        <div>
-          <label>Update Status</label>
-          <select value={status} onChange={(e) => setStatus(e.target.value)}>
-            {STATUS_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-          <button
-            className="btn btn-primary"
-            onClick={onStatusUpdate}
-            disabled={saving}
-          >
-            {saving ? "Saving..." : "Save Status"}
-          </button>
+        <div className="sidebar-actions">
+          <div className="form-group">
+            <label>Update Status</label>
+            <select value={status} onChange={(e) => setStatus(e.target.value)}>
+              {STATUS_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+            <button
+              className="btn btn-primary btn-block"
+              onClick={onStatusUpdate}
+              disabled={saving}
+            >
+              {saving ? "Saving..." : "Save Status"}
+            </button>
+          </div>
 
           {canAssign && (
-            <>
-              <label style={{ marginTop: "0.85rem", display: "block" }}>
-                Assign Developer
-              </label>
+            <div className="form-group">
+              <label>Assign Developer</label>
               <select
                 value={assigneeId}
                 onChange={(e) => setAssigneeId(e.target.value)}
@@ -150,14 +170,13 @@ function BugDetails() {
                 ))}
               </select>
               <button
-                className="btn btn-primary"
+                className="btn btn-primary btn-block"
                 onClick={onAssign}
                 disabled={assigning}
-                style={{ marginTop: "0.65rem" }}
               >
                 {assigning ? "Assigning..." : "Assign"}
               </button>
-            </>
+            </div>
           )}
 
           {message && <p className="success-text">{message}</p>}

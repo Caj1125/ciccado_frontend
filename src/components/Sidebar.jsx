@@ -1,17 +1,17 @@
 import { NavLink } from "react-router-dom";
 
 const links = [
-  { to: "/dashboard", label: "Dashboard", icon: "📊" },
-  { to: "/bugs", label: "Bugs", icon: "🐞" },
-  { to: "/create-bug", label: "Create Bug", icon: "➕" },
-  { to: "/projects", label: "Projects", icon: "📁" },
-  { to: "/change-password", label: "Change Password", icon: "🔐" },
+  { to: "/dashboard", label: "Dashboard" },
+  { to: "/bugs", label: "Bugs" },
+  { to: "/create-bug", label: "Create Bug" },
+  { to: "/projects", label: "Projects" },
+  { to: "/change-password", label: "Change Password" },
 ];
 
 function Sidebar() {
   return (
     <aside className="sidebar">
-      <div className="sidebar-brand">🐞 Ciccado</div>
+      <div className="sidebar-brand">Ciccado</div>
       <nav>
         <ul className="sidebar-nav">
           {links.map((link) => (
@@ -20,7 +20,6 @@ function Sidebar() {
                 to={link.to}
                 className={({ isActive }) => (isActive ? "active" : "")}
               >
-                <span>{link.icon}</span>
                 <span>{link.label}</span>
               </NavLink>
             </li>

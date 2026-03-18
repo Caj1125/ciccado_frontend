@@ -1,377 +1,226 @@
-Bug Tracking System – Frontend Implementation Instructions
+Bug Tracking System – Frontend Analytics Implementation Instructions
 
 Objective
-Implement a React frontend that connects to the Node.js backend and provides a user interface for authentication, bug management, project management, and password change.
+Display analytics data from the backend in a clean and professional dashboard using charts.
+
+Analytics to display:
+1. Bug trend (reported vs resolved)
+2. Bug priority breakdown
+3. Resolution rate
+4. Average time to fix
 
 --------------------------------------------------
 
-1. Project Setup
+1. Install Chart Library
 
-The frontend project has already been initialized using a modern React tool such as Vite.
+Install a chart library for React.
 
-Install the required dependencies:
+Recommended:
+recharts
 
-- react-router-dom for routing
-- axios for API communication
-
-The application should communicate with the backend server running on the API base URL.
-
---------------------------------------------------
-
-2. Folder Structure
-
-Use the following simple folder structure inside the src directory.
-
-src/
-
-api/
-    api.js
-
-components/
-    Navbar.jsx
-    Sidebar.jsx
-    BugCard.jsx
-    BugTable.jsx
-    ProtectedRoute.jsx
-
-pages/
-    Login.jsx
-    Register.jsx
-    Dashboard.jsx
-    Bugs.jsx
-    BugDetails.jsx
-    CreateBug.jsx
-    Projects.jsx
-    ChangePassword.jsx
-
-context/
-    AuthContext.jsx
-
-styles/
-    global.css
-
-App.jsx
-main.jsx
+Steps:
+- install recharts using npm
 
 --------------------------------------------------
 
-3. Responsibilities of Each Folder
+2. Create Analytics API Call
 
-api
-Contains functions responsible for communicating with the backend API.
+In the api module:
 
-Examples:
-login request
-register request
-fetch bugs
-create bug
-update bug
-change password
+Create a function to fetch analytics data from:
 
-components
-Contains reusable UI components used across multiple pages.
+GET /api/analytics
 
-Examples:
-navigation bar
-sidebar
-bug display components
-table views
-route protection component
-
-pages
-Contains full pages that correspond to application routes.
-
-Each page represents a screen of the application.
-
-context
-Contains global application state such as authentication information.
-
-styles
-Contains global CSS styling.
+This function should:
+- send request to backend
+- return analytics response
 
 --------------------------------------------------
 
-4. Routing
+3. Update Dashboard Page
 
-Use react-router-dom to define application routes.
+Modify the Dashboard page to:
 
-Routes should include the following:
+- fetch analytics data on load
+- store data in state
+- pass data to chart components
 
-/login
-/register
-/dashboard
-/bugs
-/bugs/:id
-/create-bug
-/projects
-/change-password
-
-Public routes
-login
-register
-
-Protected routes
-dashboard
-bugs
-bug details
-create bug
-projects
-change password
-
-Protected routes should only be accessible if the user is authenticated.
+Ensure:
+- loading state is handled
+- errors are handled
 
 --------------------------------------------------
 
-5. Authentication System
+4. Create Chart Components
 
-Authentication should work as follows.
+Inside components folder, create:
 
-User submits login form
-Backend verifies credentials
-Backend returns a JWT token
-Frontend stores the token in localStorage
-Axios attaches the token to future requests
+AnalyticsCharts.jsx
 
-AuthContext should manage:
-current user
-login function
-logout function
-token persistence
+This component will render all charts.
 
 --------------------------------------------------
 
-6. Axios API Configuration
+5. Bug Trend Chart (Line or Bar Chart)
 
-Create a centralized API configuration.
+Purpose:
+Show bugs reported vs resolved over time.
 
-Responsibilities:
+Use:
+LineChart or BarChart
 
-define backend base URL
-automatically attach JWT token to requests
-handle request configuration
+Input data format:
 
-All API requests should go through this module.
+[
+  { period, reported, resolved }
+]
 
---------------------------------------------------
-
-7. Login Page
-
-The login page allows existing users to access the system.
-
-Fields required:
-email
-password
-
-When the form is submitted:
-
-send login request to backend
-receive user data and token
-store token in localStorage
-update authentication context
-redirect user to dashboard
+Display:
+- X-axis → time period (week/month)
+- Y-axis → number of bugs
+- Two lines/bars:
+  - reported
+  - resolved
 
 --------------------------------------------------
 
-8. Register Page
+6. Bug Priority Breakdown (Pie Chart)
 
-Allows new users to create an account.
+Purpose:
+Show distribution of bugs by priority.
 
-Fields required:
-name
-email
-password
-role (optional depending on backend)
+Use:
+PieChart
 
-After successful registration:
+Input data format:
 
-store token
-redirect user to dashboard
+{
+  Critical,
+  High,
+  Medium,
+  Low
+}
 
---------------------------------------------------
+Convert into array format:
 
-9. Dashboard Page
+[
+  { name: "Critical", value: number },
+  { name: "High", value: number },
+  { name: "Medium", value: number },
+  { name: "Low", value: number }
+]
 
-The dashboard provides a quick overview of the system.
-
-Display statistics such as:
-
-total bugs
-open bugs
-critical bugs
-
-These values can be calculated from the bug list retrieved from the backend.
-
---------------------------------------------------
-
-10. Bugs Page
-
-Displays a list of all bugs in the system.
-
-Use a table layout.
-
-Each bug should show:
-
-title
-severity
-status
-assigned developer
-project
-
-Clicking a bug should navigate to the bug details page.
+Display:
+- each slice represents a priority
+- use consistent colors
 
 --------------------------------------------------
 
-11. Bug Details Page
+7. Resolution Rate Display
 
-Displays detailed information about a specific bug.
+Purpose:
+Show percentage of bugs resolved.
 
-Information shown:
+Display as:
 
-title
-description
-severity
-priority
-status
-assigned developer
-project
+- simple card or metric block
 
-Users may update bug status depending on system rules.
+Example:
+"Resolution Rate: 75%"
 
---------------------------------------------------
-
-12. Create Bug Page
-
-Allows users to report a new bug.
-
-Form fields should include:
-
-title
-description
-severity
-priority
-project
-
-When the form is submitted:
-
-send request to backend endpoint for creating a bug
-after success redirect to bugs list
+Option:
+Use a progress bar for visual representation
 
 --------------------------------------------------
 
-13. Projects Page
+8. Average Time to Fix
 
-Displays a list of projects available in the system.
+Purpose:
+Display average time taken to resolve bugs.
 
-Each project may show:
+Display as:
 
-project name
-description
-number of bugs
+"Average Resolution Time: 2.3 days"
 
-Future improvements may include project creation and editing.
-
---------------------------------------------------
-
-14. Change Password Page
-
-Allows authenticated users to update their password.
-
-Fields required:
-
-current password
-new password
-confirm password
-
-When submitted:
-
-send request to backend change password endpoint
-include JWT token in Authorization header
-
-If successful show confirmation message.
+Place it in a metric card on the dashboard.
 
 --------------------------------------------------
 
-15. Navigation Components
+9. Layout Structure
 
-Navbar
+Arrange dashboard sections in this order:
 
-The navbar should include:
+Top row:
+- Total Bugs
+- Open Bugs
+- Critical Bugs
+- Resolution Rate
 
-application name
-logout button
+Second row:
+- Average Resolution Time
 
-Sidebar
+Third row:
+- Bug Trend Chart
 
-The sidebar should include links to:
+Fourth row:
+- Priority Breakdown Chart
 
-dashboard
-bugs
-create bug
-projects
-change password
-
---------------------------------------------------
-
-16. Protected Routes
-
-Create a protected route component.
-
-Responsibilities:
-
-check if user token exists
-allow access to protected pages
-redirect to login page if user is not authenticated
+Ensure spacing is consistent and layout is clean.
 
 --------------------------------------------------
 
-17. Application Layout
+10. Styling Guidelines
 
-Protected pages should use a common layout.
-
-The layout should include:
-
-navbar
-sidebar
-main content area
-
-Pages should render inside the layout component.
+- Keep design minimal and professional
+- Use neutral colors
+- Use one accent color for charts
+- Avoid clutter
+- Maintain consistent spacing
 
 --------------------------------------------------
 
-18. Error Handling
+11. Loading and Error States
 
-All API requests should handle:
+Before data loads:
+- show loader or placeholder
 
-loading state
-success state
-error state
-
-Display user-friendly messages when requests fail.
+If API fails:
+- show simple error message
 
 --------------------------------------------------
 
-19. Application Flow
+12. Data Flow
 
-User opens application
-User logs in
-User lands on dashboard
-User views list of bugs
-User can create a new bug
-User can view bug details
-User can manage projects
-User can change password
-User can logout
+Dashboard loads
+↓
+Call analytics API
+↓
+Store data in state
+↓
+Pass data to chart components
+↓
+Render charts
 
 --------------------------------------------------
 
-20. Optional Improvements
+13. Validation
 
-For a more advanced project the following features may be added.
+Verify:
 
-bug filtering and search
-bug severity color indicators
-dashboard charts
-notifications
-role-based UI
-pagination
-dark mode
+- charts display correct data
+- values match backend calculations
+- no crashes when data is empty
+- layout remains clean
+
+--------------------------------------------------
+
+14. Expected Outcome
+
+The dashboard should now:
+
+- display bug trends over time
+- show priority distribution
+- show resolution rate
+- show average time to fix
+
+The UI should look more informative and closer to a real-world system.

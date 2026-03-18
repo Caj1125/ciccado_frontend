@@ -35,6 +35,11 @@ export async function getBugsRequest() {
   return data;
 }
 
+export async function getAnalyticsRequest() {
+  const { data } = await api.get("/analytics");
+  return data;
+}
+
 export async function getBugByIdRequest(id) {
   const { data } = await api.get(`/bugs/${id}`);
   return data;

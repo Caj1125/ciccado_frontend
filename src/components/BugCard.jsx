@@ -1,5 +1,10 @@
 import { Link } from "react-router-dom";
 
+const toStatusClass = (status) =>
+  String(status || "")
+    .toLowerCase()
+    .replace(/\s+/g, "-");
+
 function BugCard({ bug }) {
   return (
     <Link to={`/bugs/${bug._id}`} className="bug-card-link">
@@ -9,7 +14,9 @@ function BugCard({ bug }) {
           <span className={`badge badge-${bug.severity?.toLowerCase()}`}>
             {bug.severity}
           </span>
-          <span className="badge badge-status">{bug.status}</span>
+          <span className={`badge badge-status-${toStatusClass(bug.status)}`}>
+            {bug.status}
+          </span>
         </div>
         <p className="muted-text">{bug.project?.name || "No project"}</p>
       </article>

@@ -1,5 +1,10 @@
 import { Link } from "react-router-dom";
 
+const toStatusClass = (status) =>
+  String(status || "")
+    .toLowerCase()
+    .replace(/\s+/g, "-");
+
 function BugTable({ bugs }) {
   if (!bugs.length) {
     return <p className="page-feedback">No bugs found.</p>;
@@ -12,10 +17,7 @@ function BugTable({ bugs }) {
           <tr>
             <th>Title</th>
             <th>Severity</th>
-            <th>Priority</th>
             <th>Status</th>
-            <th>Version</th>
-            <th>Assigned</th>
             <th>Project</th>
           </tr>
         </thead>
@@ -31,13 +33,10 @@ function BugTable({ bugs }) {
                 </span>
               </td>
               <td>
-                <span className="badge badge-status">
+                <span className={`badge badge-status-${toStatusClass(bug.status)}`}>
                   {bug.status}
                 </span>
               </td>
-              <td>{bug.version || "-"}</td>
-              <td>{bug.priority}</td>
-              <td>{bug.assignedTo?.name || "Unassigned"}</td>
               <td>{bug.project?.name || "-"}</td>
             </tr>
           ))}
